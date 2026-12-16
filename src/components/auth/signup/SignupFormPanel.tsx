@@ -15,13 +15,14 @@ interface SignupFormPanelProps {
   error: string;
   message: string;
   onClearStatus: () => void;
+  submitting: boolean;
   onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
   onSocialSignup: (provider: string) => void;
 }
 
 export default function SignupFormPanel({
   formData, onChange, agreeToTerms, setAgreeToTerms, error, message,
-  onSubmit, onSocialSignup, onClearStatus,
+  submitting, onSubmit, onSocialSignup, onClearStatus,
 }: SignupFormPanelProps) {
   return (
       <section
@@ -167,6 +168,7 @@ export default function SignupFormPanel({
 
             <button
               type="submit"
+              disabled={submitting}
               className="
                 flex h-14 w-full cursor-pointer
                 items-center justify-center gap-2
@@ -174,6 +176,7 @@ export default function SignupFormPanel({
                 bg-[linear-gradient(90deg,#38bdf8_0%,#818cf8_35%,#c026d3_70%,#ec4899_100%)]
                 text-[16px] font-semibold
                 leading-6 text-white
+                disabled:cursor-not-allowed disabled:opacity-60
                 transition-all duration-300
                 hover:brightness-110
                 active:scale-[0.98]
@@ -182,8 +185,8 @@ export default function SignupFormPanel({
                 focus-visible:outline-[#c084fc]
               "
             >
-              Create Account
-              <span aria-hidden="true">→</span>
+              {submitting ? "Creating account..." : "Create Account"}
+              {!submitting && <span aria-hidden="true">→</span>}
             </button>
           </form>
 

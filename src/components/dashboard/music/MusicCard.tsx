@@ -52,6 +52,7 @@ export default function MusicCard({
           src={track.image}
           alt={track.name}
           fill
+          unoptimized={!track.image.startsWith("/")}
           sizes="64px"
           className="object-cover"
         />

@@ -86,7 +86,7 @@ export default function MusicVideoHeader({
 
           <p className="text-sm leading-5 text-[#a7a5b2]">
             Turn your track into a professional music video
-            with AI-powered styles, stock footage and editing.
+            in a few steps.
           </p>
         </div>
       </div>

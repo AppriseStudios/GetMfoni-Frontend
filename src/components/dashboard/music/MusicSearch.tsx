@@ -126,7 +126,7 @@ export default function MusicSearch({
 
       <input
         type="search"
-        aria-label="Search stock audios"
+        aria-label="Search your music"
         placeholder="Search..."
         value={search}
         onChange={(event) =>

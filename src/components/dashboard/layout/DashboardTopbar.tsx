@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { Bell, ChevronDown, Coins, Menu } from "lucide-react";
+import { Bell, Menu } from "lucide-react";
+
+import AccountMenu from "@/components/dashboard/layout/AccountMenu";
 
 export default function DashboardTopbar({
   onOpenSidebar,
@@ -12,7 +12,6 @@ export default function DashboardTopbar({
   onOpenSidebar: () => void;
   sidebarOpen: boolean;
 }) {
-  const [profileOpen, setProfileOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
 
   return (
@@ -53,8 +52,6 @@ export default function DashboardTopbar({
                   setNotificationsOpen(
                     !notificationsOpen
                   );
-
-                  setProfileOpen(false);
                 }}
                 className="
                   flex size-9 cursor-pointer
@@ -81,112 +78,8 @@ export default function DashboardTopbar({
               )}
             </div>
 
-            {/* Credits */}
 
-            <Link
-              href="/#pricing"
-              className="
-                flex h-[38px] items-center gap-2
-                rounded-full border
-                border-[#2a2a45]
-                bg-[#1e1e32] px-3
-              "
-            >
-              <span
-                className="
-                  flex size-5 items-center
-                  justify-center rounded-[6px]
-                  bg-[linear-gradient(135deg,#f59e0b,#f97316)]
-                "
-              >
-                <Coins size={14} />
-              </span>
-
-              <span className="whitespace-nowrap text-xs font-medium sm:text-sm">
-                12 Credits
-              </span>
-            </Link>
-
-            {/* Profile */}
-
-            <div className="relative">
-              <button
-                type="button"
-                aria-label="Account menu"
-                aria-expanded={profileOpen}
-                onClick={() => {
-                  setProfileOpen(!profileOpen);
-                  setNotificationsOpen(false);
-                }}
-                className="flex cursor-pointer items-center gap-2"
-              >
-                <div className="relative size-9 overflow-hidden rounded-full">
-                  <Image
-                    src="/images/dashboard/avatar.png"
-                    alt="User profile"
-                    fill
-                    sizes="36px"
-                    className="object-cover"
-                  />
-                </div>
-
-                <ChevronDown
-                  size={16}
-                  className="hidden sm:block"
-                />
-              </button>
-
-              {profileOpen && (
-                <div
-                  className="
-                    absolute right-0 top-12 z-50
-                    w-[180px] rounded-xl
-                    border border-[#2a2a45]
-                    bg-[#1e1e32] p-1.5
-                    shadow-xl
-                  "
-                >
-                  {[
-                    {
-                      title: "Subscription",
-                      href: "/#pricing",
-                    },
-                  ].map((item) => (
-                    <Link
-                      key={item.title}
-                      href={item.href}
-                      onClick={() =>
-                        setProfileOpen(false)
-                      }
-                      className="
-                        block rounded-lg
-                        px-3 py-2.5 text-sm
-                        hover:bg-[#303047]
-                      "
-                    >
-                      {item.title}
-                    </Link>
-                  ))}
-
-                  <div className="my-1 h-px bg-[#30303d]" />
-
-                  <Link
-                    href="/signin"
-                    onClick={() =>
-                      setProfileOpen(false)
-                    }
-                    className="
-                      block rounded-lg
-                      px-3 py-2.5 text-sm
-                      text-red-400
-                      hover:bg-red-500/10
-                    "
-                  >
-                    Back to Login
-                  </Link>
-                </div>
-              )}
-            </div>
+            <AccountMenu />
           </div>
         </header>
   );

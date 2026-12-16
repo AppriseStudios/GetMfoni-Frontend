@@ -39,7 +39,7 @@ export default function ProjectsFilter({
       {/* Filter Buttons */}
 
       <div
-        aria-label="Filter projects by type"
+        aria-label="Filter projects by status"
         className="
           flex w-full min-w-0
           flex-wrap items-center gap-2

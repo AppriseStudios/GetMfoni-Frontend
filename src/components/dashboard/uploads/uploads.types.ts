@@ -1,5 +1,5 @@
 
-export type MediaType = "Audio" | "Video" | "Image";
+export type MediaType = "Audio" | "Image";
 
 export type FilterType = "All" | MediaType;
 
@@ -10,8 +10,8 @@ export interface MediaFile {
   size: string;
   date: string;
   image: string;
-  url?: string;
-  fileName?: string;
+  url: string;
+  trackId: string;
 }
 
 export interface UploadFilter {

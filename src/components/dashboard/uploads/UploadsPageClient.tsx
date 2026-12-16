@@ -2,8 +2,8 @@
 "use client";
 
 import {
+  useCallback,
   useEffect,
-  useRef,
   useState,
 } from "react";
 
@@ -14,14 +14,16 @@ import UploadModal from "@/components/dashboard/uploads/UploadModal";
 import PreviewModal from "@/components/dashboard/uploads/PreviewModal";
 
 import {
-  initialUploads,
-  formatFileSize,
   gradientButton,
+  toMediaFiles,
 } from "@/components/dashboard/uploads/uploads.data";
+
+import { ErrorBox, LoadingBox, Toast } from "@/components/ui/Feedback";
+import { useApi } from "@/hooks/useApi";
+import { api, errorMessage } from "@/lib/api";
 
 import type {
   MediaFile,
-  MediaType,
   FilterType,
 } from "@/components/dashboard/uploads/uploads.types";
 
@@ -30,8 +32,7 @@ export default function UploadsPage() {
   // STATES
   // =====================================
 
-  const [uploads, setUploads] =
-    useState<MediaFile[]>(initialUploads);
+  const { data: tracks, error, reload } = useApi("tracks", api.tracks);
 
   const [activeFilter, setActiveFilter] =
     useState<FilterType>("All");
@@ -53,39 +54,11 @@ export default function UploadsPage() {
 
   const [toast, setToast] = useState("");
 
-  const objectUrls =
-    useRef<Set<string>>(new Set());
+  const [busy, setBusy] = useState(false);
+  const [actionError, setActionError] = useState("");
 
-  // =====================================
-  // CLEANUP OBJECT URLS
-  // =====================================
-
-  useEffect(() => {
-    const urls = objectUrls.current;
-
-    return () => {
-      urls.forEach((url) =>
-        URL.revokeObjectURL(url)
-      );
-
-      urls.clear();
-    };
-  }, []);
-
-  // =====================================
-  // TOAST TIMEOUT
-  // =====================================
-
-  useEffect(() => {
-    if (!toast) return;
-
-    const timer = window.setTimeout(() => {
-      setToast("");
-    }, 3000);
-
-    return () =>
-      window.clearTimeout(timer);
-  }, [toast]);
+  const closeUpload = useCallback(() => setUploadModalOpen(false), []);
+  const dismissToast = useCallback(() => setToast(""), []);
 
   // =====================================
   // ESCAPE KEY
@@ -97,7 +70,6 @@ export default function UploadsPage() {
     ) => {
       if (event.key !== "Escape") return;
 
-      setUploadModalOpen(false);
       setPreviewFile(null);
       setRenameFile(null);
       setDeleteFile(null);
@@ -119,120 +91,54 @@ export default function UploadsPage() {
   // FILTER UPLOADS
   // =====================================
 
-  const filteredUploads = uploads.filter(
+  const filteredUploads = toMediaFiles(tracks ?? []).filter(
     (file) =>
       activeFilter === "All" ||
       file.type === activeFilter
   );
 
   // =====================================
-  // UPLOAD FILES
-  // =====================================
-
-  const handleUpload = (files: File[]) => {
-    const newUploads: MediaFile[] = files
-      .filter((file) =>
-        /^(audio|video|image)\//.test(file.type)
-      )
-      .map((file) => {
-        const type: MediaType =
-          file.type.startsWith("audio/")
-            ? "Audio"
-            : file.type.startsWith("video/")
-              ? "Video"
-              : "Image";
-
-        const url = URL.createObjectURL(file);
-
-        objectUrls.current.add(url);
-
-        return {
-          id: crypto.randomUUID(),
-          name: file.name.replace(/\.[^.]+$/, ""),
-          fileName: file.name,
-          type,
-          size: formatFileSize(file.size),
-          date: "Just now",
-          image:
-            type === "Image"
-              ? url
-              : type === "Audio"
-                ? "/images/uploads/audio-file.png"
-                : "",
-          url,
-        };
-      });
-
-    if (newUploads.length === 0) return;
-
-    setUploads((previous) => [
-      ...newUploads,
-      ...previous,
-    ]);
-
-    setUploadModalOpen(false);
-    setActiveFilter("All");
-
-    setToast(
-      `${newUploads.length} file(s) added to your local preview.`
-    );
-  };
-
-  // =====================================
-  // RENAME FILE
+  // RENAME AND DELETE
   // =====================================
 
   const openRenameModal = (file: MediaFile) => {
+    setActionError("");
     setRenameFile(file);
     setRenameValue(file.name);
   };
 
-  const handleRename = () => {
-    if (!renameFile || !renameValue.trim()) {
-      return;
-    }
-
-    setUploads((previous) =>
-      previous.map((file) =>
-        file.id === renameFile.id
-          ? {
-              ...file,
-              name: renameValue.trim(),
-            }
-          : file
-      )
-    );
-
-    setRenameFile(null);
-    setRenameValue("");
-
-    setToast("File renamed successfully.");
+  const openDeleteModal = (file: MediaFile) => {
+    setActionError("");
+    setDeleteFile(file);
   };
 
-  // =====================================
-  // DELETE FILE
-  // =====================================
+  const run = async (action: () => Promise<unknown>, message: string) => {
+    setBusy(true);
+    setActionError("");
+    try {
+      await action();
+      setRenameFile(null);
+      setDeleteFile(null);
+      setToast(message);
+      reload();
+    } catch (err) {
+      setActionError(errorMessage(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleRename = () => {
+    if (!renameFile || !renameValue.trim()) return;
+    void run(
+      () => api.renameTrack(renameFile.trackId, renameValue.trim()),
+      "Track renamed."
+    );
+  };
 
   const handleDelete = () => {
     if (!deleteFile) return;
-
-    if (deleteFile.url) {
-      URL.revokeObjectURL(deleteFile.url);
-
-      objectUrls.current.delete(
-        deleteFile.url
-      );
-    }
-
-    setUploads((previous) =>
-      previous.filter(
-        (file) => file.id !== deleteFile.id
-      )
-    );
-
-    setDeleteFile(null);
-
-    setToast("File removed from your preview.");
+    void run(() => api.deleteTrack(deleteFile.trackId), "Track deleted.");
   };
 
   return (
@@ -266,15 +172,19 @@ export default function UploadsPage() {
           UPLOADS LIST
       ================================== */}
 
-      <UploadsList
-        files={filteredUploads}
-        onPreview={setPreviewFile}
-        onRename={openRenameModal}
-        onDelete={setDeleteFile}
-        onUpload={() =>
-          setUploadModalOpen(true)
-        }
-      />
+      {tracks ? (
+        <UploadsList
+          files={filteredUploads}
+          onPreview={setPreviewFile}
+          onRename={openRenameModal}
+          onDelete={openDeleteModal}
+          onUpload={() => setUploadModalOpen(true)}
+        />
+      ) : error ? (
+        <ErrorBox error={error} onRetry={reload} />
+      ) : (
+        <LoadingBox label="Loading your uploads..." />
+      )}
 
       {/* ==================================
           UPLOAD MODAL
@@ -282,10 +192,13 @@ export default function UploadsPage() {
 
       {uploadModalOpen && (
         <UploadModal
-          onClose={() =>
-            setUploadModalOpen(false)
-          }
-          onUpload={handleUpload}
+          onClose={closeUpload}
+          onUploaded={(track) => {
+            setUploadModalOpen(false);
+            setActiveFilter("All");
+            setToast(`${track.name} uploaded.`);
+            reload();
+          }}
         />
       )}
 
@@ -337,14 +250,14 @@ export default function UploadsPage() {
               id="rename-title"
               className="mb-5 text-lg font-semibold"
             >
-              Rename File
+              Rename Track
             </h2>
 
             <label
               htmlFor="file-name"
               className="mb-2 block text-sm text-[#a7a5b2]"
             >
-              File name
+              Song title
             </label>
 
             <input
@@ -366,6 +279,12 @@ export default function UploadsPage() {
               "
             />
 
+            {actionError && (
+              <div className="mt-4">
+                <ErrorBox error={actionError} />
+              </div>
+            )}
+
             <div className="mt-6 flex justify-end gap-3">
               <button
                 type="button"
@@ -383,7 +302,7 @@ export default function UploadsPage() {
 
               <button
                 type="submit"
-                disabled={!renameValue.trim()}
+                disabled={busy || !renameValue.trim()}
                 className={`${gradientButton} px-6 py-2.5`}
               >
                 Save
@@ -424,16 +343,22 @@ export default function UploadsPage() {
               id="delete-title"
               className="mb-3 text-lg font-semibold"
             >
-              Delete File?
+              Delete Track?
             </h2>
 
             <p className="text-sm leading-6 text-[#a7a5b2]">
-              Are you sure you want to remove{" "}
+              This deletes{" "}
               <span className="font-medium text-white">
-                {deleteFile.name}
+                {tracks?.find((track) => track.id === deleteFile.trackId)?.name}
               </span>{" "}
-              from your uploads preview?
+              and its cover art. Videos you already ordered are kept.
             </p>
+
+            {actionError && (
+              <div className="mt-4">
+                <ErrorBox error={actionError} />
+              </div>
+            )}
 
             <div className="mt-6 flex justify-end gap-3">
               <button
@@ -452,6 +377,7 @@ export default function UploadsPage() {
 
               <button
                 type="button"
+                disabled={busy}
                 onClick={handleDelete}
                 className="
                   cursor-pointer rounded-full
@@ -460,57 +386,14 @@ export default function UploadsPage() {
                   hover:bg-red-500
                 "
               >
-                Delete File
+                Delete Track
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* ==================================
-          TOAST NOTIFICATION
-      ================================== */}
-
-      {toast && (
-        <div
-          role="status"
-          className="
-            fixed bottom-6 right-4 z-[120]
-            flex max-w-[calc(100vw-32px)]
-            items-center gap-3 rounded-xl
-            border border-[#2a2a45]
-            bg-[#252538] px-4 py-3
-            shadow-2xl sm:right-6
-          "
-        >
-          <span
-            className="
-              flex size-6 shrink-0 items-center
-              justify-center rounded-full
-              bg-green-500/20
-              text-sm text-green-400
-            "
-          >
-            ✓
-          </span>
-
-          <p className="text-[13px]">
-            {toast}
-          </p>
-
-          <button
-            type="button"
-            aria-label="Dismiss notification"
-            onClick={() => setToast("")}
-            className="
-              ml-2 cursor-pointer
-              text-lg text-[#a7a5b2]
-            "
-          >
-            ×
-          </button>
-        </div>
-      )}
+      <Toast message={toast} onDismiss={dismissToast} />
     </main>
   );
 }

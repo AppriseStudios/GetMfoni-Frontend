@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import PricePanel from "@/components/dashboard/layout/PricePanel";
 import DashboardIcon from "@/components/dashboard/home/DashboardIcon";
 import { navigationGroups, gradientButton } from "@/components/dashboard/home/dashboard-home.data";
 
 export default function DashboardHomeSidebar({
   isOpen,
-  credits,
   onClose,
-}: { isOpen: boolean; credits: number; onClose: () => void }) {
+}: { isOpen: boolean; onClose: () => void }) {
   const sidebarOpen = isOpen;
   return (
     <>
@@ -145,72 +145,7 @@ export default function DashboardHomeSidebar({
           </div>
         </nav>
 
-        {/* ========================================
-            SIDEBAR BOTTOM — PLAN AND CREDITS
-        ======================================== */}
-
-        <div className="flex flex-col gap-3 pt-10">
-          <div
-            className="
-              flex flex-col gap-2
-              rounded-[12px] border border-[#2a2a45]
-              bg-[#1e1e32] p-4
-            "
-          >
-            <div className="flex items-center gap-2">
-              <div
-                className="
-                  flex size-7 shrink-0
-                  items-center justify-center rounded-full
-                  bg-[linear-gradient(135deg,#ec4899,#a855f7)]
-                "
-              >
-                <DashboardIcon
-                  name="lightning.svg"
-                  size={14}
-                />
-              </div>
-
-              <span className="text-[14px] font-semibold leading-5">
-                Free Plan
-              </span>
-            </div>
-
-            <p className="text-[12px] leading-4 text-[#a7a5b2]">
-              {credits} Credits Left
-            </p>
-
-            {/* Credit progress bar */}
-            <div
-              role="progressbar"
-              aria-label="Remaining credits"
-              aria-valuemin={0}
-              aria-valuemax={30}
-              aria-valuenow={credits}
-              className="h-[6px] overflow-hidden rounded-full bg-[#30303d]"
-            >
-              <div
-                className="
-                  h-full rounded-full
-                  bg-[linear-gradient(90deg,#a855f7,#ec4899)]
-                "
-                style={{
-                  width: `${(credits / 30) * 100}%`,
-                }}
-              />
-            </div>
-          </div>
-
-          {/* Upgrade Plan */}
-          <Link
-            href="/#pricing"
-            className={`${gradientButton} w-full px-4 py-[10px]`}
-          >
-            <DashboardIcon name="crown.svg" size={16} />
-
-            Upgrade Plan
-          </Link>
-        </div>
+        <PricePanel />
       </aside>
     </>
 

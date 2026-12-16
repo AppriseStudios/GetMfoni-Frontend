@@ -69,8 +69,7 @@ export default function DashboardWelcomeSection({
                 "
               >
                 Turn your music into visual stories. Create music
-                videos, lyric videos, canvases and more — powered
-                by Rotor.
+                videos, lyric videos, canvases and more.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-3">

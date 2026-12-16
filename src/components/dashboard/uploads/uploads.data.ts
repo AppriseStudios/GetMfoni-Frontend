@@ -1,4 +1,6 @@
-
+import { mediaUrl } from "@/lib/api";
+import { formatAge, formatBytes } from "@/lib/format";
+import type { Track } from "@/types";
 import type {
   MediaFile,
   UploadFilter,
@@ -14,81 +16,42 @@ export const uploadFilters: UploadFilter[] = [
     icon: "audio.svg",
   },
   {
-    name: "Video",
-    icon: "video.svg",
-  },
-  {
     name: "Image",
     icon: "image.svg",
   },
 ];
 
-export const initialUploads: MediaFile[] = [
-  {
-    id: "1",
-    name: "Midnight Echo",
-    type: "Audio",
-    size: "52 MB",
-    date: "2 days ago",
-    image: "/images/uploads/audio-file.png",
-  },
-  {
-    id: "2",
-    name: "Summer Vibes",
-    type: "Audio",
-    size: "38 MB",
-    date: "1 week ago",
-    image: "/images/uploads/audio-file.png",
-  },
-  {
-    id: "3",
-    name: "Concert Footage",
-    type: "Video",
-    size: "1.2 GB",
-    date: "3 days ago",
-    image: "/images/uploads/concert-footage.png",
-  },
-  {
-    id: "4",
-    name: "Album Cover",
-    type: "Image",
-    size: "8.5 MB",
-    date: "1 day ago",
-    image: "/images/uploads/album-cover.png",
-  },
-  {
-    id: "5",
-    name: "Promotional Video",
-    type: "Video",
-    size: "650 MB",
-    date: "5 days ago",
-    image: "/images/uploads/promotional-video.png",
-  },
-  {
-    id: "6",
-    name: "Beat Track",
-    type: "Audio",
-    size: "22 MB",
-    date: "1 week ago",
-    image: "/images/uploads/beat-track.png",
-  },
-  {
-    id: "7",
-    name: "Live Session",
-    type: "Video",
-    size: "890 MB",
-    date: "2 weeks ago",
-    image: "/images/uploads/live-session.png",
-  },
-  {
-    id: "8",
-    name: "Artwork Variant",
-    type: "Image",
-    size: "5.3 MB",
-    date: "3 weeks ago",
-    image: "/images/uploads/artwork-variant.png",
-  },
-];
+/** Each track has a song and, normally, its cover art. */
+export function toMediaFiles(tracks: Track[]): MediaFile[] {
+  return tracks.flatMap((track) => {
+    const date = formatAge(track.created_at);
+    const artwork = track.artwork_url ? mediaUrl(track.artwork_url) : null;
+    const audio: MediaFile = {
+      id: `${track.id}:audio`,
+      trackId: track.id,
+      name: track.name,
+      type: "Audio",
+      size: formatBytes(track.audio_size),
+      date,
+      image: artwork ?? "/images/uploads/audio-file.png",
+      url: mediaUrl(track.audio_url),
+    };
+    if (!artwork) return [audio];
+    return [
+      audio,
+      {
+        id: `${track.id}:artwork`,
+        trackId: track.id,
+        name: `${track.name} (cover art)`,
+        type: "Image",
+        size: formatBytes(track.artwork_size),
+        date,
+        image: artwork,
+        url: artwork,
+      },
+    ];
+  });
+}
 
 export const gradientButton = `
   inline-flex items-center justify-center gap-2
@@ -99,19 +62,3 @@ export const gradientButton = `
   hover:brightness-110 active:scale-[0.98]
   disabled:cursor-not-allowed disabled:opacity-40
 `;
-
-export function formatFileSize(bytes: number) {
-  if (bytes >= 1024 ** 3) {
-    return `${(bytes / 1024 ** 3).toFixed(1)} GB`;
-  }
-
-  if (bytes >= 1024 ** 2) {
-    return `${(bytes / 1024 ** 2).toFixed(1)} MB`;
-  }
-
-  if (bytes >= 1024) {
-    return `${(bytes / 1024).toFixed(1)} KB`;
-  }
-
-  return `${bytes} B`;
-}

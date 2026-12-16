@@ -33,7 +33,7 @@ export default function MusicVideoFooter({
 
       <button
         type="button"
-        disabled={loading}
+        disabled={!canContinue || loading}
         onClick={onSaveDraft}
         className="
           inline-flex cursor-pointer

@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export default function SigninCredentialsForm({
   email, setEmail, password, setPassword, showPassword, setShowPassword,
-  error, setError, setMessage, onSubmit,
+  error, setError, setMessage, submitting, onSubmit,
 }: {
   email: string;
   setEmail: Dispatch<SetStateAction<string>>;
@@ -17,6 +17,7 @@ export default function SigninCredentialsForm({
   error: string;
   setError: Dispatch<SetStateAction<string>>;
   setMessage: Dispatch<SetStateAction<string>>;
+  submitting: boolean;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
 }) {
   return (
@@ -185,6 +186,7 @@ export default function SigninCredentialsForm({
             {/* Sign In button */}
             <button
               type="submit"
+              disabled={submitting}
               className="
                 flex h-14 w-full cursor-pointer
                 items-center justify-center
@@ -192,6 +194,7 @@ export default function SigninCredentialsForm({
                 bg-[linear-gradient(90deg,#38bdf8_0%,#818cf8_35%,#c026d3_70%,#ec4899_100%)]
                 text-[16px] font-semibold
                 leading-6 text-white
+                disabled:cursor-not-allowed disabled:opacity-60
                 transition-all duration-300
                 hover:brightness-110
                 active:scale-[0.98]
@@ -200,7 +203,7 @@ export default function SigninCredentialsForm({
                 focus-visible:outline-[#c084fc]
               "
             >
-              Sign In →
+              {submitting ? "Signing in..." : "Sign In →"}
             </button>
           </form>
   );

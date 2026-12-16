@@ -51,7 +51,7 @@ export default function UploadsList({
           </h3>
 
           <p className="mt-2 text-sm text-[#a7a5b2]">
-            Add a new media file to get started.
+            Upload a song and its cover art to get started.
           </p>
         </div>
 

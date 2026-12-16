@@ -7,42 +7,24 @@ import type {
 
 export const ICON_PATH = "/icons/create-video";
 
-export const MAX_FILE_SIZE = 150 * 1024 * 1024;
-
-export const MAX_DURATION = 10 * 60;
-
-export const SUPPORTED_FORMATS = [
-  "mp3",
-  "ogg",
-  "wav",
-  "aac",
-  "flac",
-  "aiff",
-  "aif",
-];
-
-export const AUDIO_ACCEPT = SUPPORTED_FORMATS
-  .map((format) => `.${format}`)
-  .join(",");
-
 export const videoSteps: VideoStep[] = [
   { id: 1, label: "Add Audio" },
   { id: 2, label: "Choose Style" },
-  { id: 3, label: "Add Clips" },
-  { id: 4, label: "Edit & Review" },
+  { id: 3, label: "Preview & Format" },
+  { id: 4, label: "Pay & Download" },
 ];
 
 export const previewFeatures = [
   "Use your own music",
   "Choose a visual style",
-  "Add clips & edit",
+  "Preview before you pay",
 ];
 
 export const audioRequirements: AudioRequirement[] = [
   {
     icon: "formats.svg",
     title: "Supported formats",
-    description: "MP3, OGG, WAV, AAC, FLAC, AIFF",
+    description: "MP3, WAV, M4A, AAC, OGG, FLAC, AIFF",
   },
   {
     icon: "clock.svg",
@@ -70,9 +52,9 @@ export const musicVideoTips: MusicVideoTip[] = [
   },
   {
     icon: "clips.svg",
-    title: "Add the right clips",
+    title: "Add your cover art",
     description:
-      "Mix stock footage and your own footage for a unique look.",
+      "Your artwork appears in every video, so use a sharp, square image.",
   },
 ];
 
@@ -95,8 +77,4 @@ export function formatDuration(seconds: number) {
   return `${String(minutes).padStart(2, "0")}:${String(
     remaining
   ).padStart(2, "0")}`;
-}
-
-export function formatFileSize(bytes: number) {
-  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }

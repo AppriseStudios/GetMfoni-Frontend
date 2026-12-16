@@ -11,23 +11,22 @@ import {
   Music,
   X,
   Loader2,
-  AlertCircle,
 } from "lucide-react";
 
 import {
   ICON_PATH,
-  AUDIO_ACCEPT,
   gradientButton,
   formatDuration,
-  formatFileSize,
 } from "./music-video.data";
+
+import { formatBytes } from "@/lib/format";
 
 import type { AudioTrack } from "./music-video.types";
 
 interface AudioUploadProps {
   track: AudioTrack | null;
   loading: boolean;
-  error: string;
+  disabled?: boolean;
   onFileSelect: (file: File) => void;
   onBrowse: () => void;
   onRemove: () => void;
@@ -36,7 +35,7 @@ interface AudioUploadProps {
 export default function AudioUpload({
   track,
   loading,
-  error,
+  disabled = false,
   onFileSelect,
   onBrowse,
   onRemove,
@@ -63,7 +62,7 @@ export default function AudioUpload({
           event.preventDefault();
           setIsDragging(false);
 
-          if (loading) return;
+          if (loading || disabled) return;
 
           const file = event.dataTransfer.files[0];
 
@@ -133,15 +132,15 @@ export default function AudioUpload({
                 </h3>
 
                 <p className="mt-1 text-xs text-[#a7a5b2]">
-                  {formatDuration(track.duration)}
-                  {" • "}
-                  {formatFileSize(track.size)}
+                  {track.duration > 0 && `${formatDuration(track.duration)} • `}
+                  {formatBytes(track.size)}
                 </p>
               </div>
 
               <button
                 type="button"
                 aria-label="Remove selected track"
+                disabled={disabled}
                 onClick={onRemove}
                 className="
                   flex size-8 shrink-0 cursor-pointer
@@ -168,6 +167,7 @@ export default function AudioUpload({
 
             <button
               type="button"
+              disabled={disabled}
               onClick={onBrowse}
               className="
                 cursor-pointer text-sm font-medium
@@ -229,23 +229,6 @@ export default function AudioUpload({
           </>
         )}
       </div>
-
-      {/* Validation Error */}
-
-      {error && (
-        <div
-          role="alert"
-          className="
-            flex items-start gap-2
-            rounded-xl border border-red-500/20
-            bg-red-500/10 p-3
-            text-sm text-red-400
-          "
-        >
-          <AlertCircle size={18} className="shrink-0" />
-          {error}
-        </div>
-      )}
     </div>
   );
 }

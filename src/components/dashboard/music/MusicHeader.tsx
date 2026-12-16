@@ -42,7 +42,7 @@ export default function MusicHeader({
             leading-8 text-white
           "
         >
-          Stock Audios
+          My Music
         </h1>
 
         <p
@@ -51,7 +51,7 @@ export default function MusicHeader({
             text-[#a7a5b2]
           "
         >
-          Browse public audio and music
+          Songs you have uploaded
         </p>
       </div>
 

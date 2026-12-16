@@ -17,14 +17,14 @@ export default function AudioSourceOptions({
   const options = [
     {
       title: "Upload a Track",
-      description: "Use a track from your library",
+      description: "Choose a file from your device",
       icon: "upload-track.svg",
       gradient: "linear-gradient(135deg,#7c3aed,#a855f7)",
       action: onUpload,
     },
     {
       title: "Use from uploaded Tracks",
-      description: "Explore tracks for your video",
+      description: "Pick a track you uploaded before",
       icon: "uploaded-track.svg",
       gradient: "linear-gradient(135deg,#ec4899,#f43f5e)",
       action: onLibrary,

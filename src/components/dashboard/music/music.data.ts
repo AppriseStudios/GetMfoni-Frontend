@@ -1,32 +1,8 @@
 
 import type {
-  MusicTrack,
   MusicFilter,
   MusicSort,
 } from "./music.types";
-
-const thumbnail =
-  "/images/music/audio-thumbnail.png";
-
-export const musicTracks: MusicTrack[] =
-  Array.from({ length: 6 }, (_, index) => {
-    const isMidnight = index % 2 === 0;
-
-    return {
-      id: `audio-${index + 1}`,
-      name: isMidnight
-        ? "Midnight Echo"
-        : "Summer Vibes",
-      type: "Audio",
-      size: isMidnight ? "52 MB" : "38 MB",
-      sizeMB: isMidnight ? 52 : 38,
-      date: isMidnight
-        ? "2 days ago"
-        : "1 week ago",
-      daysAgo: isMidnight ? 2 : 7,
-      image: thumbnail,
-    };
-  });
 
 export const musicFilters: {
   label: string;

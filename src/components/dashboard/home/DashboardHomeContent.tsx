@@ -1,32 +1,18 @@
 "use client";
 
-import type { Dispatch, SetStateAction } from "react";
-import type {
-  DashboardProject,
-  DashboardVideoFormat,
-} from "@/components/dashboard/home/dashboard-home.data";
+import type { DashboardVideoFormat } from "@/components/dashboard/home/dashboard-home.data";
 import DashboardIcon from "@/components/dashboard/home/DashboardIcon";
 import DashboardWelcomeSection from "@/components/dashboard/home/DashboardWelcomeSection";
 import DashboardVideoFormats from "@/components/dashboard/home/DashboardVideoFormats";
-import DashboardRecentProjects from "@/components/dashboard/home/DashboardRecentProjects";
+import ProjectsBrowser from "@/components/dashboard/projects/ProjectsBrowser";
 
 export default function DashboardHomeContent({
-  searchQuery, onSearchChange, filteredFormats, activeFilter,
-  setActiveFilter, filteredProjects, activeMenu, setActiveMenu,
-  onShowHowItWorks, onClearFilters, onRename, onDelete,
+  searchQuery, onSearchChange, filteredFormats, onShowHowItWorks,
 }: {
   searchQuery: string;
   onSearchChange: (value: string) => void;
   filteredFormats: DashboardVideoFormat[];
-  activeFilter: string;
-  setActiveFilter: Dispatch<SetStateAction<string>>;
-  filteredProjects: DashboardProject[];
-  activeMenu: number | null;
-  setActiveMenu: Dispatch<SetStateAction<number | null>>;
   onShowHowItWorks: () => void;
-  onClearFilters: () => void;
-  onRename: (project: DashboardProject) => void;
-  onDelete: (id: number) => void;
 }) {
   return (
         <main
@@ -52,7 +38,7 @@ export default function DashboardHomeContent({
             <input
               type="search"
               aria-label="Search dashboard"
-              placeholder="Search videos, music and more..."
+              placeholder="Search your videos and formats..."
               value={searchQuery}
               onChange={(event) =>
                 onSearchChange(event.target.value)
@@ -81,16 +67,7 @@ export default function DashboardHomeContent({
               RECENT PROJECTS
           ======================================== */}
 
-          <DashboardRecentProjects
-            activeFilter={activeFilter}
-            setActiveFilter={setActiveFilter}
-            filteredProjects={filteredProjects}
-            activeMenu={activeMenu}
-            setActiveMenu={setActiveMenu}
-            onClearFilters={onClearFilters}
-            onRename={onRename}
-            onDelete={onDelete}
-          />
+          <ProjectsBrowser search={searchQuery} limit={10} />
         </main>
   );
 }

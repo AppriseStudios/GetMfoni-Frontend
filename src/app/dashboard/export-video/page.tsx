@@ -1,14 +1,7 @@
+import { redirect } from "next/navigation";
 
-import type { Metadata } from "next";
-
-import ExportVideo from "@/components/export-video/ExportVideo";
-
-export const metadata: Metadata = {
-  title: "Export Video | GetMfoni",
-  description:
-    "Export your music video in your preferred format, resolution and quality.",
-};
-
+// Finished videos are downloaded from the project page. Rotor's API has no export
+// settings, so the screen in components/export-video is not used.
 export default function ExportVideoPage() {
-  return <ExportVideo />;
+  redirect("/dashboard/projects");
 }

@@ -88,20 +88,7 @@ export default function PreviewModal({
           </button>
         </div>
 
-        {/* Video Preview */}
-
-        {file.type === "Video" && file.url ? (
-          <video
-            src={file.url}
-            controls
-            playsInline
-            className="
-              max-h-[60dvh] w-full
-              rounded-xl bg-black
-            "
-          />
-        ) : (
-          <div
+        <div
             className="
               relative mx-auto aspect-square
               w-full max-w-[380px]
@@ -114,30 +101,21 @@ export default function PreviewModal({
               alt={file.name}
               fill
               unoptimized={
-                file.image.startsWith("blob:")
+                !file.image.startsWith("/")
               }
               sizes="380px"
               className="object-contain"
             />
           </div>
-        )}
 
         {/* Audio Player */}
 
-        {file.type === "Audio" && file.url && (
+        {file.type === "Audio" && (
           <audio
             src={file.url}
             controls
             className="mt-5 w-full"
           />
-        )}
-
-        {!file.url && (
-          <p className="mt-4 text-center text-xs text-[#a7a5b2]">
-            Sample thumbnail from the Figma
-            design. Original media playback
-            is not available.
-          </p>
         )}
       </div>
     </div>

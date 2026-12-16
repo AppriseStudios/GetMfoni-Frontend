@@ -8,18 +8,10 @@ export default async function CreateVideoPage({
 }) {
   const params = await searchParams;
   const audioId = params.audioId;
-  const clipId = params.clipId;
   const formatType = Array.isArray(params.type)
     ? params.type[0]
     : params.type;
-  const selectedClipId = Array.isArray(clipId) ? clipId[0] : clipId;
   const selectedAudioId = Array.isArray(audioId) ? audioId[0] : audioId;
-
-  if (selectedClipId) {
-    redirect(
-      `/dashboard/create-video/music-video/add-clips?clipId=${encodeURIComponent(selectedClipId)}`,
-    );
-  }
 
   if (selectedAudioId) {
     redirect(

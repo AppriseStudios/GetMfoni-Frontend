@@ -43,26 +43,14 @@ export default function UploadCard({
           sm:size-16
         "
       >
-        {file.url && file.type === "Video" ? (
-          <video
-            src={file.url}
-            muted
-            playsInline
-            preload="metadata"
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          <Image
-            src={file.image}
-            alt={file.name}
-            fill
-            unoptimized={
-              file.image.startsWith("blob:")
-            }
-            sizes="64px"
-            className="object-cover"
-          />
-        )}
+        <Image
+          src={file.image}
+          alt={file.name}
+          fill
+          unoptimized={!file.image.startsWith("/")}
+          sizes="64px"
+          className="object-cover"
+        />
       </button>
 
       {/* File Information */}

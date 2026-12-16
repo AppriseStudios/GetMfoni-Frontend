@@ -1,11 +1,11 @@
 
 export interface AudioTrack {
-  id: string;
   name: string;
-  size: number;
+  /** Bytes, or null for tracks saved before sizes were recorded. */
+  size: number | null;
+  /** Seconds, or 0 when unknown. */
   duration: number;
   url: string;
-  source: "upload" | "library";
 }
 
 export interface VideoStep {
@@ -25,9 +25,3 @@ export interface MusicVideoTip {
   description: string;
 }
 
-export interface MusicVideoDraft {
-  type: "music-video";
-  step: number;
-  track: Omit<AudioTrack, "url"> | null;
-  updatedAt: string;
-}

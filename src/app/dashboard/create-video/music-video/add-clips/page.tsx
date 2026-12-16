@@ -1,5 +1,7 @@
-import AddClipsPageClient from "@/components/dashboard/create-video/music-video/add-clips/AddClipsPageClient";
+import { redirect } from "next/navigation";
 
+// Rotor's API has no clip selection, so this step is not part of the flow.
+// The screen is kept in components/dashboard/create-video/music-video/add-clips.
 export default function AddClipsPage() {
-  return <AddClipsPageClient />;
+  redirect("/dashboard/create-video/music-video");
 }

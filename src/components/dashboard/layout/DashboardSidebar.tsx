@@ -5,15 +5,13 @@ import {
   LayoutDashboard,
   Video,
   Music2,
-  Film,
   Upload,
-  FolderOpen,
   Plus,
-  Zap,
-  Crown,
   X,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
+
+import PricePanel from "@/components/dashboard/layout/PricePanel";
 
 const navigationGroups = [
   [
@@ -33,21 +31,9 @@ const navigationGroups = [
       icon: Music2,
     },
     {
-      title: "Clips",
-      href: "/dashboard/clips",
-      icon: Film,
-    },
-    {
       title: "Uploads",
       href: "/dashboard/uploads",
       icon: Upload,
-    },
-  ],
-  [
-    {
-      title: "Projects",
-      href: "/dashboard/projects",
-      icon: FolderOpen,
     },
   ],
 ];
@@ -222,50 +208,7 @@ export default function DashboardSidebar({
           </div>
         </nav>
 
-        {/* Free Plan */}
-
-        <div className="flex flex-col gap-3 pt-10">
-          <div
-            className="
-              rounded-xl border
-              border-[#2a2a45]
-              bg-[#1e1e32] p-4
-            "
-          >
-            <div className="flex items-center gap-2">
-              <span
-                className="
-                  flex size-7 items-center
-                  justify-center rounded-full
-                  bg-[linear-gradient(135deg,#ec4899,#a855f7)]
-                "
-              >
-                <Zap size={14} />
-              </span>
-
-              <span className="text-sm font-semibold">
-                Free Plan
-              </span>
-            </div>
-
-            <p className="mb-2 mt-2 text-xs text-[#a7a5b2]">
-              12 Credits Left
-            </p>
-
-            <div className="h-[6px] overflow-hidden rounded-full bg-[#30303d]">
-              <div className="h-full w-[40%] rounded-full bg-[linear-gradient(90deg,#a855f7,#ec4899)]" />
-            </div>
-          </div>
-
-          <Link
-            href="/#pricing"
-            className={gradientButton}
-          >
-            <Crown size={16} />
-
-            Upgrade Plan
-          </Link>
-        </div>
+        <PricePanel />
       </aside>
     </>
   );

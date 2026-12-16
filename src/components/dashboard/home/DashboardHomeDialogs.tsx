@@ -7,19 +7,9 @@ import { gradientButton } from "@/components/dashboard/home/dashboard-home.data"
 
 export default function DashboardHomeDialogs({
   showHowItWorks, setShowHowItWorks,
-  renamingId, setRenamingId, renameValue, setRenameValue, handleRename,
-  deleteId, setDeleteId, handleDelete,
 }: {
   showHowItWorks: boolean;
   setShowHowItWorks: Dispatch<SetStateAction<boolean>>;
-  renamingId: number | null;
-  setRenamingId: Dispatch<SetStateAction<number | null>>;
-  renameValue: string;
-  setRenameValue: Dispatch<SetStateAction<string>>;
-  handleRename: () => void;
-  deleteId: number | null;
-  setDeleteId: Dispatch<SetStateAction<number | null>>;
-  handleDelete: () => void;
 }) {
   return (
     <>
@@ -77,17 +67,17 @@ export default function DashboardHomeDialogs({
                 {
                   title: "Choose your video format",
                   description:
-                    "Select a music video, lyric video, Spotify Canvas or album artwork video.",
+                    "Start with a music video. More formats are on the way.",
                 },
                 {
                   title: "Upload your music",
                   description:
-                    "Add your audio track and choose the visuals for your project.",
+                    "Add your song and cover art, then pick a style from trailers made with your song.",
                 },
                 {
                   title: "Create and export",
                   description:
-                    "Generate your video, preview the result and export when ready.",
+                    "Watch the full preview for free, then pay for the format you want in HD.",
                 },
               ].map((step, index) => (
                 <div key={step.title} className="flex gap-4">
@@ -125,146 +115,6 @@ export default function DashboardHomeDialogs({
                 size={16}
               />
             </Link>
-          </div>
-        </div>
-      )}
-
-      {/* ========================================
-          RENAME PROJECT MODAL
-      ======================================== */}
-
-      {renamingId !== null && (
-        <div
-          className="
-            fixed inset-0 z-[100] flex
-            items-center justify-center
-            bg-black/70 p-4 backdrop-blur-sm
-          "
-        >
-          <form
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="rename-title"
-            onSubmit={(event) => {
-              event.preventDefault();
-              handleRename();
-            }}
-            className="
-              w-full max-w-[400px]
-              rounded-[16px] border border-[#2a2a45]
-              bg-[#16162a] p-6
-            "
-          >
-            <h2 id="rename-title" className="mb-5 text-lg font-semibold">
-              Rename Project
-            </h2>
-
-            <label
-              htmlFor="project-name"
-              className="mb-2 block text-sm text-[#a7a5b2]"
-            >
-              Project name
-            </label>
-
-            <input
-              id="project-name"
-              autoFocus
-              value={renameValue}
-              onChange={(event) =>
-                setRenameValue(event.target.value)
-              }
-              required
-              className="
-                h-12 w-full rounded-[10px]
-                border border-[#30303d]
-                bg-[#1e1e32] px-4
-                text-sm text-white outline-none
-                focus:border-[#783bdb]
-              "
-            />
-
-            <div className="mt-6 flex justify-end gap-3">
-              <button
-                type="button"
-                onClick={() => setRenamingId(null)}
-                className="
-                  cursor-pointer rounded-full
-                  border border-[#30303d]
-                  px-5 py-2.5 text-sm
-                "
-              >
-                Cancel
-              </button>
-
-              <button
-                type="submit"
-                disabled={!renameValue.trim()}
-                className={`${gradientButton} cursor-pointer px-5 py-2.5 disabled:opacity-50`}
-              >
-                Save
-              </button>
-            </div>
-          </form>
-        </div>
-      )}
-
-      {/* ========================================
-          DELETE PROJECT CONFIRMATION
-      ======================================== */}
-
-      {deleteId !== null && (
-        <div
-          className="
-            fixed inset-0 z-[100] flex
-            items-center justify-center
-            bg-black/70 p-4 backdrop-blur-sm
-          "
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="delete-title"
-            className="
-              w-full max-w-[400px]
-              rounded-[16px] border border-[#2a2a45]
-              bg-[#16162a] p-6
-            "
-          >
-            <h2 id="delete-title" className="mb-3 text-lg font-semibold">
-              Delete Project?
-            </h2>
-
-            <p className="text-sm leading-6 text-[#a7a5b2]">
-              This will remove the project from your current
-              dashboard preview.
-            </p>
-
-            <div className="mt-6 flex justify-end gap-3">
-              <button
-                type="button"
-                onClick={() => setDeleteId(null)}
-                className="
-                  cursor-pointer rounded-full
-                  border border-[#30303d]
-                  px-5 py-2.5 text-sm
-                "
-              >
-                Cancel
-              </button>
-
-              <button
-                type="button"
-                onClick={handleDelete}
-                className="
-                  cursor-pointer rounded-full
-                  bg-red-600 px-5 py-2.5
-                  text-sm font-semibold
-                  transition-colors hover:bg-red-500
-                "
-              >
-                Delete Project
-              </button>
-            </div>
           </div>
         </div>
       )}

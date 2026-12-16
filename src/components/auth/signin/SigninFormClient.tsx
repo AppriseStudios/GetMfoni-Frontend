@@ -19,13 +19,14 @@ interface SigninFormClientProps {
   setError: Dispatch<SetStateAction<string>>;
   message: string;
   setMessage: Dispatch<SetStateAction<string>>;
+  submitting: boolean;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
   onSocialLogin: (provider: string) => void;
 }
 
 export default function SigninFormClient({
   email, setEmail, password, setPassword, showPassword, setShowPassword,
-  error, setError, message, setMessage, onSubmit, onSocialLogin,
+  error, setError, message, setMessage, submitting, onSubmit, onSocialLogin,
 }: SigninFormClientProps) {
   return (
       <section
@@ -85,7 +86,7 @@ export default function SigninFormClient({
               "
             >
               Create professional music videos, lyric videos,
-              visualizers and more — powered by Rotor.
+              visualizers and more.
             </p>
           </div>
 
@@ -103,6 +104,7 @@ export default function SigninFormClient({
             error={error}
             setError={setError}
             setMessage={setMessage}
+            submitting={submitting}
             onSubmit={onSubmit}
           />
 

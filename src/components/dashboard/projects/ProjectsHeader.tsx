@@ -21,7 +21,7 @@ export default function ProjectsHeader() {
             leading-8 text-white
           "
         >
-          Recent Projects
+          My Videos
         </h1>
 
         <p
@@ -30,7 +30,7 @@ export default function ProjectsHeader() {
             leading-5 text-[#a7a5b2]
           "
         >
-          Manage all your projects files.
+          Drafts, orders and finished videos in one place.
         </p>
       </div>
 

@@ -1,19 +1,25 @@
 
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 
 import AuthPromoPanel from "@/components/auth/shared/AuthPromoPanel";
 import SignupFormPanel from "@/components/auth/signup/SignupFormPanel";
 import type { SignupFormData } from "@/components/auth/signup/signup.types";
-
-
-
-
-
-
+import { api, errorMessage } from "@/lib/api";
+import { getNextPath, setSession, useSession } from "@/lib/session";
 
 export default function SignupPage() {
+  const session = useSession();
+  const router = useRouter();
+
+  // Also covers opening this page while already signed in.
+  useEffect(() => {
+    if (session) router.replace(getNextPath());
+  }, [session, router]);
+
+  const [submitting, setSubmitting] = useState(false);
   const [formData, setFormData] = useState<SignupFormData>({
     fullName: "",
     email: "",
@@ -40,7 +46,7 @@ export default function SignupPage() {
   };
 
   // Registration form validation
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     setError("");
@@ -80,19 +86,24 @@ export default function SignupPage() {
       return;
     }
 
-    // Connect your registration API here.
-
-    setMessage(
-      "Validation successful. Registration API is not connected yet."
-    );
+    setSubmitting(true);
+    try {
+      const result = await api.register(
+        formData.email.trim(),
+        formData.password,
+        formData.fullName.trim()
+      );
+      setSession({ token: result.access_token, user: result.user });
+    } catch (err) {
+      setError(errorMessage(err));
+      setSubmitting(false);
+    }
   };
 
   // Social registration
   const handleSocialSignup = (provider: string) => {
     setError("");
-    setMessage(`${provider} registration is not connected yet.`);
-
-    // Connect OAuth provider here.
+    setMessage(`${provider} sign-up is not available yet. Please use your email address.`);
   };
 
   return (
@@ -117,6 +128,7 @@ export default function SignupPage() {
           setError("");
           setMessage("");
         }}
+        submitting={submitting}
         onSubmit={handleSubmit}
         onSocialSignup={handleSocialSignup}
       />

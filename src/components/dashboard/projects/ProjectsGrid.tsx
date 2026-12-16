@@ -1,8 +1,10 @@
 
 "use client";
 
+import Link from "next/link";
 import { FolderOpen } from "lucide-react";
 
+import { primaryButton } from "./projects.data";
 
 import type {
   Project,
@@ -12,6 +14,8 @@ import ProjectCard from "./ProjectCard";
 
 interface ProjectsGridProps {
   projects: Project[];
+  /** No projects at all, as opposed to none matching the filter. */
+  isEmpty: boolean;
   onAction: (
     action: ProjectAction,
     project: Project
@@ -21,6 +25,7 @@ interface ProjectsGridProps {
 
 export default function ProjectsGrid({
   projects,
+  isEmpty,
   onAction,
   onReset,
 }: ProjectsGridProps) {
@@ -51,28 +56,29 @@ export default function ProjectsGrid({
 
         <div>
           <h3 className="text-lg font-semibold text-white">
-            No projects found
+            {isEmpty ? "No projects yet" : "No projects found"}
           </h3>
 
           <p className="mt-2 text-sm text-[#a7a5b2]">
-            There are no projects in this category.
+            {isEmpty
+              ? "Upload a song to make your first video."
+              : "Try another search or category."}
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={onReset}
-          className="
-            cursor-pointer rounded-full
-            border border-[#783bdb]
-            px-5 py-2.5 text-sm
-            text-[#c084fc]
-            transition-colors
-            hover:bg-[#783bdb]/15
-          "
-        >
-          View All Projects
-        </button>
+        {isEmpty ? (
+          <Link href="/dashboard/create-video" className={primaryButton}>
+            Create a Video
+          </Link>
+        ) : (
+          <button
+            type="button"
+            onClick={onReset}
+            className="cursor-pointer rounded-full border border-[#783bdb] px-5 py-2.5 text-sm text-[#c084fc] transition-colors hover:bg-[#783bdb]/15"
+          >
+            View All Projects
+          </button>
+        )}
       </div>
     );
   }

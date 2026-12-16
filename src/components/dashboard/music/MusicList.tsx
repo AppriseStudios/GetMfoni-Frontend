@@ -1,13 +1,17 @@
 
 "use client";
 
+import Link from "next/link";
 import { Music2 } from "lucide-react";
 
 import MusicCard from "./MusicCard";
+import { gradientButton } from "./music.data";
 import type { MusicTrack } from "./music.types";
 
 interface MusicListProps {
   tracks: MusicTrack[];
+  /** Nothing uploaded, as opposed to nothing matching the filters. */
+  isEmpty: boolean;
   favorites: string[];
   onPreview: (track: MusicTrack) => void;
   onFavorite: (id: string) => void;
@@ -17,6 +21,7 @@ interface MusicListProps {
 
 export default function MusicList({
   tracks,
+  isEmpty,
   favorites,
   onPreview,
   onFavorite,
@@ -49,35 +54,36 @@ export default function MusicList({
 
         <div>
           <h3 className="text-lg font-semibold text-white">
-            No audio tracks found
+            {isEmpty ? "No music yet" : "No audio tracks found"}
           </h3>
 
           <p className="mt-2 text-sm text-[#a7a5b2]">
-            Try changing your search or filters.
+            {isEmpty
+              ? "Upload a song to get started."
+              : "Try changing your search or filters."}
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={onReset}
-          className="
-            cursor-pointer rounded-full
-            border border-[#783bdb]
-            px-5 py-2.5 text-sm
-            text-[#c084fc]
-            transition-colors
-            hover:bg-[#783bdb]/15
-          "
-        >
-          Clear Filters
-        </button>
+        {isEmpty ? (
+          <Link href="/dashboard/uploads" className={gradientButton}>
+            Go to Uploads
+          </Link>
+        ) : (
+          <button
+            type="button"
+            onClick={onReset}
+            className="cursor-pointer rounded-full border border-[#783bdb] px-5 py-2.5 text-sm text-[#c084fc] transition-colors hover:bg-[#783bdb]/15"
+          >
+            Clear Filters
+          </button>
+        )}
       </div>
     );
   }
 
   return (
     <section
-      aria-label="Stock audio tracks"
+      aria-label="Your tracks"
       className="flex w-full flex-col gap-3"
     >
       {tracks.map((track) => (

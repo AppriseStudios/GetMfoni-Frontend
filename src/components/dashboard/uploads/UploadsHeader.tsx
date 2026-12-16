@@ -19,8 +19,7 @@ export default function UploadsHeader({
         </h1>
 
         <p className="text-[14px] leading-5 text-[#a7a5b2]">
-          Manage all your uploaded music, videos,
-          and media files.
+          Manage your songs and cover art.
         </p>
       </div>
 

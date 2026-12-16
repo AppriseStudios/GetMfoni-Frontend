@@ -1,20 +1,15 @@
-import { notFound } from "next/navigation";
-
 import ProjectDetails from "@/components/dashboard/projects/ProjectDetails";
-import { initialProjects } from "@/components/dashboard/projects/projects.data";
+import { firstParam, type SearchParams } from "@/lib/params";
 
 export default async function ProjectDetailsRoute({
   params,
+  searchParams,
 }: {
   params: Promise<{ projectId: string }>;
+  searchParams: SearchParams;
 }) {
   const { projectId } = await params;
-  const numericId = Number(projectId);
-  const project = Number.isInteger(numericId) && numericId > 0
-    ? initialProjects[numericId - 1]
-    : initialProjects.find((item) => item.id === projectId);
+  const { paid } = await searchParams;
 
-  if (!project) notFound();
-
-  return <ProjectDetails project={project} />;
+  return <ProjectDetails orderId={projectId} returnedFromPayment={firstParam(paid) === "1"} />;
 }

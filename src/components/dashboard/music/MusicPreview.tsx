@@ -6,7 +6,6 @@ import Image from "next/image";
 
 import {
   X,
-  Music2,
   Heart,
   Video,
 } from "lucide-react";
@@ -115,6 +114,7 @@ export default function MusicPreview({
               src={track.image}
               alt={track.name}
               fill
+              unoptimized={!track.image.startsWith("/")}
               sizes="150px"
               className="object-cover"
             />
@@ -138,26 +138,7 @@ export default function MusicPreview({
             bg-[#1e1e32] p-4
           "
         >
-          {track.audioUrl ? (
-            <audio
-              src={track.audioUrl}
-              controls
-              preload="metadata"
-              className="w-full"
-            />
-          ) : (
-            <div className="flex flex-col items-center gap-3 py-3 text-center">
-              <Music2
-                size={26}
-                className="text-[#a855f7]"
-              />
-
-              <p className="text-sm text-[#a7a5b2]">
-                Audio playback is not available
-                for this sample track yet.
-              </p>
-            </div>
-          )}
+          <audio src={track.audioUrl} controls preload="metadata" className="w-full" />
         </div>
 
         {/* Footer Actions */}

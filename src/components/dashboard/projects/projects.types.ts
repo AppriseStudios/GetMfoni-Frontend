@@ -1,33 +1,25 @@
+import type { OrderStatus } from "@/types";
 
-export type ProjectType =
-  | "music-video"
-  | "lyric-video"
-  | "canvas"
-  | "album-motion";
+/** "draft" is a track with no video ordered yet. Every other project is an order. */
+export type ProjectStatus = "draft" | Exclude<OrderStatus, "cancelled">;
 
-export type ProjectStatus =
-  | "rendered"
-  | "rendering"
-  | "completed"
-  | "draft";
+export type ProjectFilter = "all" | "draft" | "unpaid" | "rendering" | "completed";
 
-export type ProjectFilter = "all" | ProjectType;
-
-export type ProjectAction =
-  | "view"
-  | "rename"
-  | "duplicate"
-  | "delete";
+export type ProjectAction = "view" | "create" | "rename" | "delete";
 
 export interface Project {
   id: string;
+  trackId: string;
   title: string;
-  type: ProjectType;
+  artistName: string;
+  /** "Video style" for an order, or a short description of a draft. */
+  subtitle: string;
   status: ProjectStatus;
-  duration: string;
+  progress: number;
   image: string;
-  progress?: number;
-  videoUrl?: string;
+  ratio: string | null;
+  href: string;
+  createdAt: string;
 }
 
 export interface ProjectFilterItem {

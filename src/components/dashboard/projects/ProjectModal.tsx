@@ -7,31 +7,26 @@ import {
   useState,
 } from "react";
 
-import Image from "next/image";
-
 import {
   X,
-  Clock,
-  Film,
   Trash2,
   Pencil,
 } from "lucide-react";
 
 import {
   primaryButton,
-  projectTypeLabels,
-  projectStatusColors,
-  getProjectStatus,
 } from "./projects.data";
 
+import { ErrorBox } from "@/components/ui/Feedback";
+import { errorMessage } from "@/lib/api";
 import type { Project } from "./projects.types";
 
 interface ProjectModalProps {
   project: Project;
-  mode: "view" | "rename" | "delete";
+  mode: "rename" | "delete";
   onClose: () => void;
-  onRename: (id: string, title: string) => void;
-  onDelete: (id: string) => void;
+  onRename: (title: string) => Promise<void>;
+  onDelete: () => Promise<void>;
 }
 
 export default function ProjectModal({
@@ -43,6 +38,21 @@ export default function ProjectModal({
 }: ProjectModalProps) {
   const [title, setTitle] =
     useState(project.title);
+
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  // The parent closes the dialog on success.
+  const run = async (action: () => Promise<void>) => {
+    setBusy(true);
+    setError("");
+    try {
+      await action();
+    } catch (err) {
+      setError(errorMessage(err));
+      setBusy(false);
+    }
+  };
 
   const dialogRef =
     useRef<HTMLDivElement>(null);
@@ -124,11 +134,9 @@ export default function ProjectModal({
   `;
 
   const modalTitle =
-    mode === "view"
-      ? "Project Details"
-      : mode === "rename"
-        ? "Rename Project"
-        : "Delete Project";
+    mode === "rename"
+      ? "Rename Project"
+      : "Delete Project";
 
   return (
     <div
@@ -148,18 +156,7 @@ export default function ProjectModal({
         onClick={(event) =>
           event.stopPropagation()
         }
-        className={`
-          max-h-[90dvh] w-full
-          overflow-y-auto rounded-[20px]
-          border border-[#2a2a45]
-          bg-[#16162a] p-5
-          text-white shadow-2xl sm:p-6
-          ${
-            mode === "view"
-              ? "max-w-[680px]"
-              : "max-w-[440px]"
-          }
-        `}
+        className="max-h-[90dvh] w-full max-w-[440px] overflow-y-auto rounded-[20px] border border-[#2a2a45] bg-[#16162a] p-5 text-white shadow-2xl sm:p-6"
       >
         {/* Modal Header */}
 
@@ -192,136 +189,10 @@ export default function ProjectModal({
           </button>
         </div>
 
-        {/* View Project */}
-
-        {mode === "view" && (
-          <>
-            <div
-              className="
-                relative aspect-video w-full
-                overflow-hidden rounded-xl
-                bg-black
-              "
-            >
-              {project.videoUrl ? (
-                <video
-                  src={project.videoUrl}
-                  poster={project.image}
-                  controls
-                  playsInline
-                  preload="metadata"
-                  className="size-full object-contain"
-                />
-              ) : (
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  sizes="680px"
-                  className="object-cover"
-                />
-              )}
-            </div>
-
-            <div className="mt-5">
-              <h3 className="text-xl font-semibold">
-                {project.title}
-              </h3>
-
-              <div
-                className="
-                  mt-3 flex flex-wrap
-                  items-center gap-4
-                  text-sm text-[#a7a5b2]
-                "
-              >
-                <span className="flex items-center gap-2">
-                  <Film size={16} />
-
-                  {projectTypeLabels[project.type]}
-                </span>
-
-                <span className="flex items-center gap-2">
-                  <Clock size={16} />
-
-                  {project.duration}
-                </span>
-
-                <span className="flex items-center gap-2">
-                  <span
-                    className="size-2 rounded-full"
-                    style={{
-                      backgroundColor:
-                        projectStatusColors[project.status],
-                    }}
-                  />
-
-                  {getProjectStatus(project)}
-                </span>
-              </div>
-            </div>
-
-            {/* Rendering Progress */}
-
-            {project.status === "rendering" && (
-              <div
-                className="
-                  mt-5 rounded-xl border
-                  border-[#2a2a45]
-                  bg-[#1e1e32] p-4
-                "
-              >
-                <div className="mb-3 flex justify-between text-sm">
-                  <span className="text-[#a7a5b2]">
-                    Rendering Progress
-                  </span>
-
-                  <span className="text-[#c084fc]">
-                    {project.progress ?? 0}%
-                  </span>
-                </div>
-
-                <div
-                  role="progressbar"
-                  aria-label="Rendering progress"
-                  aria-valuenow={project.progress ?? 0}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  className="
-                    h-2 w-full overflow-hidden
-                    rounded-full bg-[#2a2a45]
-                  "
-                >
-                  <div
-                    className="
-                      h-full rounded-full
-                      bg-[linear-gradient(90deg,#a855f7,#ec4899)]
-                    "
-                    style={{
-                      width: `${project.progress ?? 0}%`,
-                    }}
-                  />
-                </div>
-              </div>
-            )}
-
-            {!project.videoUrl && (
-              <p className="mt-4 text-sm text-[#a7a5b2]">
-                Video playback will be available
-                once the project has a video source.
-              </p>
-            )}
-
-            <div className="mt-6 flex justify-end">
-              <button
-                type="button"
-                onClick={onClose}
-                className={cancelButton}
-              >
-                Close
-              </button>
-            </div>
-          </>
+        {error && (
+          <div className="mb-4">
+            <ErrorBox error={error} />
+          </div>
         )}
 
         {/* Rename Project */}
@@ -332,15 +203,12 @@ export default function ProjectModal({
               event.preventDefault();
 
               if (title.trim()) {
-                onRename(
-                  project.id,
-                  title.trim()
-                );
+                void run(() => onRename(title.trim()));
               }
             }}
           >
             <p className="mb-4 text-sm leading-6 text-[#a7a5b2]">
-              Enter a new name for your project.
+              This renames the song in all of its videos.
             </p>
 
             <label
@@ -382,7 +250,7 @@ export default function ProjectModal({
 
               <button
                 type="submit"
-                disabled={!title.trim()}
+                disabled={busy || !title.trim()}
                 className={primaryButton}
               >
                 <Pencil size={15} />
@@ -414,8 +282,12 @@ export default function ProjectModal({
               <strong className="text-white">
                 {project.title}
               </strong>
-              ? This will remove it from your
-              project list.
+              ?{" "}
+              {project.status === "draft"
+                ? "The song and its cover art will be deleted."
+                : project.status === "pending_payment"
+                  ? "The unpaid order will be cancelled."
+                  : "You will no longer be able to download this video here."}
             </p>
 
             <div className="mt-6 flex justify-end gap-3">
@@ -429,9 +301,8 @@ export default function ProjectModal({
 
               <button
                 type="button"
-                onClick={() =>
-                  onDelete(project.id)
-                }
+                disabled={busy}
+                onClick={() => void run(onDelete)}
                 className="
                   inline-flex cursor-pointer
                   items-center justify-center

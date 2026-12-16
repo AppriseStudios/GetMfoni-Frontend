@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
+import AccountMenu from "@/components/dashboard/layout/AccountMenu";
 import DashboardIcon from "@/components/dashboard/home/DashboardIcon";
 
 export default function DashboardHomeHeader({
@@ -10,15 +9,12 @@ export default function DashboardHomeHeader({
   onOpenSidebar,
   searchQuery,
   onSearchChange,
-  credits,
 }: {
   sidebarOpen: boolean;
   onOpenSidebar: () => void;
   searchQuery: string;
   onSearchChange: (value: string) => void;
-  credits: number;
 }) {
-  const [profileOpen, setProfileOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
 
   return (
@@ -76,7 +72,7 @@ export default function DashboardHomeHeader({
             <input
               type="search"
               aria-label="Search dashboard"
-              placeholder="Search videos, music, clips and more..."
+              placeholder="Search your videos and formats..."
               value={searchQuery}
               onChange={(event) =>
                 onSearchChange(event.target.value)
@@ -101,7 +97,6 @@ export default function DashboardHomeHeader({
                 aria-expanded={notificationsOpen}
                 onClick={() => {
                   setNotificationsOpen((previous) => !previous);
-                  setProfileOpen(false);
                 }}
                 className="
                   flex size-9 cursor-pointer
@@ -137,87 +132,8 @@ export default function DashboardHomeHeader({
               )}
             </div>
 
-            {/* Credits Badge */}
-            <Link
-              href="/#pricing"
-              className="
-                flex h-[38px] items-center gap-2
-                rounded-full border border-[#2a2a45]
-                bg-[#1e1e32] px-3
-                transition-colors hover:bg-[#29293e]
-              "
-            >
-              <span
-                className="
-                  flex size-5 shrink-0
-                  items-center justify-center rounded-[6px]
-                  bg-[linear-gradient(135deg,#f59e0b,#f97316)]
-                "
-              >
-                <DashboardIcon name="credits.svg" size={14} />
-              </span>
 
-              <span className="whitespace-nowrap text-[12px] font-medium sm:text-[14px]">
-                {credits} Credits
-              </span>
-            </Link>
-
-            {/* User Profile */}
-            <div className="relative">
-              <button
-                type="button"
-                aria-label="Account menu"
-                aria-expanded={profileOpen}
-                onClick={() => {
-                  setProfileOpen((previous) => !previous);
-                  setNotificationsOpen(false);
-                }}
-                className="flex cursor-pointer items-center gap-2"
-              >
-                <div className="relative size-9 overflow-hidden rounded-full">
-                  <Image
-                    src="/images/dashboard/avatar.png"
-                    alt="User profile"
-                    fill
-                    sizes="36px"
-                    className="object-cover"
-                  />
-                </div>
-
-                <DashboardIcon
-                  name="chevron-down.svg"
-                  size={16}
-                  className="hidden sm:inline-flex"
-                />
-              </button>
-
-              {profileOpen && (
-                <div
-                  className="
-                    absolute right-0 top-[calc(100%+12px)]
-                    z-50 w-[190px] overflow-hidden
-                    rounded-[12px] border border-[#2a2a45]
-                    bg-[#1e1e32] p-1.5 shadow-xl
-                  "
-                >
-                  <Link
-                    href="/#pricing"
-                    className="block rounded-lg px-3 py-2.5 text-sm hover:bg-[#303047]"
-                  >
-                    Subscription
-                  </Link>
-
-                  <div className="my-1 h-px bg-[#30303d]" />
-
-                  <Link
-                    href="/signin"
-                    className="block rounded-lg px-3 py-2.5 text-sm text-red-400 hover:bg-red-500/10"
-                  >
-                    Back to Login
-                  </Link>
-                </div>
-              )}
-            </div>
+            <AccountMenu />
           </div>
         </header>
   );

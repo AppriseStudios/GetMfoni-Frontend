@@ -12,13 +12,12 @@ import Image from "next/image";
 import {
   Eye,
   Pencil,
-  Copy,
+  Film,
   Trash2,
   Play,
 } from "lucide-react";
 
 import {
-  projectTypeLabels,
   projectStatusColors,
   getProjectStatus,
 } from "./projects.data";
@@ -38,7 +37,7 @@ interface ProjectCardProps {
 
 const menuItems = [
   {
-    label: "View Project",
+    label: "Open",
     action: "view",
     icon: Eye,
   },
@@ -48,9 +47,9 @@ const menuItems = [
     icon: Pencil,
   },
   {
-    label: "Duplicate",
-    action: "duplicate",
-    icon: Copy,
+    label: "Make New Video",
+    action: "create",
+    icon: Film,
   },
   {
     label: "Delete",
@@ -141,6 +140,7 @@ export default function ProjectCard({
           src={project.image}
           alt={project.title}
           fill
+          unoptimized={!project.image.startsWith("/")}
           sizes="
             (max-width: 639px) 50vw,
             (max-width: 1023px) 33vw,
@@ -154,19 +154,11 @@ export default function ProjectCard({
           "
         />
 
-        {/* Duration Badge */}
-
-        <span
-          className="
-            absolute bottom-2 right-2 z-10
-            rounded-[6px] bg-black/70
-            px-2 py-[2px]
-            text-[12px] font-medium
-            leading-4 text-white
-          "
-        >
-          {project.duration}
-        </span>
+        {project.ratio && (
+          <span className="absolute bottom-2 right-2 z-10 rounded-[6px] bg-black/70 px-2 py-[2px] text-[12px] font-medium leading-4 text-white">
+            {project.ratio}
+          </span>
+        )}
 
         {/* Hover Preview Icon */}
 
@@ -235,7 +227,7 @@ export default function ProjectCard({
                 leading-4 text-[#a7a5b2]
               "
             >
-              {projectTypeLabels[project.type]}
+              {project.subtitle}
               {" • "}
               {getProjectStatus(project)}
             </p>
@@ -262,11 +254,7 @@ export default function ProjectCard({
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={
-                project.id === "out-of-time"
-                  ? "/icons/projects/more-last.svg"
-                  : "/icons/projects/more.svg"
-              }
+              src="/icons/projects/more.svg"
               alt=""
               className="block"
             />

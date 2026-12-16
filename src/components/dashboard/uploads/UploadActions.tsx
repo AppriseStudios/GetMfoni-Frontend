@@ -114,27 +114,28 @@ export default function UploadActions({
             Preview
           </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              onRename(file);
-              setIsOpen(false);
-            }}
-            className={menuItem}
-          >
-            Rename
-          </button>
-
-          {file.url && (
-            <a
-              href={file.url}
-              download={file.fileName || file.name}
-              onClick={() => setIsOpen(false)}
+          {file.type === "Audio" && (
+            <button
+              type="button"
+              onClick={() => {
+                onRename(file);
+                setIsOpen(false);
+              }}
               className={menuItem}
             >
-              Download
-            </a>
+              Rename
+            </button>
           )}
+
+          <a
+            href={file.url}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => setIsOpen(false)}
+            className={menuItem}
+          >
+            Open File
+          </a>
 
           <div className="my-1 h-px bg-[#3a3a50]" />
 
@@ -151,7 +152,7 @@ export default function UploadActions({
               hover:bg-red-500/10
             "
           >
-            Delete
+            Delete Track
           </button>
         </div>
       )}

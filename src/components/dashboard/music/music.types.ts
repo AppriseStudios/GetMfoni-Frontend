@@ -4,11 +4,11 @@ export interface MusicTrack {
   name: string;
   type: "Audio";
   size: string;
-  sizeMB: number;
+  sizeBytes: number;
   date: string;
-  daysAgo: number;
+  createdAt: string;
   image: string;
-  audioUrl?: string;
+  audioUrl: string;
 }
 
 export type MusicFilter =

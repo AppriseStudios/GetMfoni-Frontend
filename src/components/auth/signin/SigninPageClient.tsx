@@ -1,27 +1,31 @@
 
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 
 import AuthPromoPanel from "@/components/auth/shared/AuthPromoPanel";
 import SigninFormClient from "@/components/auth/signin/SigninFormClient";
-
-
-
-
-
-
-
-
+import { api, errorMessage } from "@/lib/api";
+import { getNextPath, setSession, useSession } from "@/lib/session";
 
 export default function LoginPage() {
+  const session = useSession();
+  const router = useRouter();
+
+  // Also covers opening this page while already signed in.
+  useEffect(() => {
+    if (session) router.replace(getNextPath());
+  }, [session, router]);
+
+  const [submitting, setSubmitting] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     setError("");
@@ -42,15 +46,19 @@ export default function LoginPage() {
       return;
     }
 
-    // Connect your authentication API here.
-    setMessage("Authentication integration is not connected yet.");
+    setSubmitting(true);
+    try {
+      const result = await api.login(email.trim(), password);
+      setSession({ token: result.access_token, user: result.user });
+    } catch (err) {
+      setError(errorMessage(err));
+      setSubmitting(false);
+    }
   };
 
   const handleSocialLogin = (provider: string) => {
     setError("");
-    setMessage(`${provider} login is not connected yet.`);
-
-    // Connect the respective OAuth provider here.
+    setMessage(`${provider} sign-in is not available yet. Please use your email and password.`);
   };
 
   return (
@@ -75,6 +83,7 @@ export default function LoginPage() {
         setError={setError}
         message={message}
         setMessage={setMessage}
+        submitting={submitting}
         onSubmit={handleSubmit}
         onSocialLogin={handleSocialLogin}
       />

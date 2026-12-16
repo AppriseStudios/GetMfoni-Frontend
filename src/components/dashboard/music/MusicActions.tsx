@@ -164,20 +164,19 @@ export default function MusicActions({
               : "Add to Favorites"}
           </button>
 
-          {/* Download */}
+          {/* Open file */}
 
-          {track.audioUrl && (
-            <a
-              href={track.audioUrl}
-              download
-              onClick={() => setIsOpen(false)}
-              className={menuItem}
-            >
-              <Download size={15} />
+          <a
+            href={track.audioUrl}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => setIsOpen(false)}
+            className={menuItem}
+          >
+            <Download size={15} />
 
-              Download Audio
-            </a>
-          )}
+            Open Audio File
+          </a>
 
           <div className="my-1 h-px bg-[#3a3a50]" />
 
