@@ -33,6 +33,20 @@ export const navigationGroups = [
       href: "/dashboard/projects",
     },
   ],
+  [
+    {
+      title: "Templates",
+      icon: "templates.svg",
+      href: "/dashboard/templates",
+    },
+  ],
+  [
+    {
+      title: "Library",
+      icon: "library.svg",
+      href: "/dashboard/library",
+    },
+  ]
 ];
 
 export const videoFormats = [

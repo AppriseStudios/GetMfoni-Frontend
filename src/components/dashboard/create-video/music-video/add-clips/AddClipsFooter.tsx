@@ -68,7 +68,7 @@ export default function AddClipsFooter({
           disabled:opacity-50
         "
       >
-        Continue to Edit &amp; Review
+        Continue to Edit & Review
 
         <img
           src={`${CLIP_ICON_PATH}/clip-continue.svg`}

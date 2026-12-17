@@ -222,7 +222,7 @@ export default function EditorHeader({
           <ArrowRight size={13} />
         </button>
 
-        <div className="hidden items-center gap-2 2xl:flex">
+        <div className="flex items-center gap-2">
           <button
             aria-label="Notifications"
             className={`${iconButton} relative`}
@@ -252,8 +252,8 @@ export default function EditorHeader({
           </div>
 
           <img
-            src="/images/editor/avatar.png"
-            alt="Profile"
+            src="/images/dashboard/avatar.png"
+            alt="User profile"
             className="size-8 rounded-full object-cover"
           />
 

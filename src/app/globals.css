@@ -47,3 +47,33 @@ img {
   background-color: #e43dad;
   color: #ffffff;
 }
+
+
+/* Help Center Sidebar Scrollbar */
+
+.help-center-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #393950 transparent;
+  overscroll-behavior: contain;
+}
+
+.help-center-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.help-center-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.help-center-scrollbar::-webkit-scrollbar-thumb {
+  background: #393950;
+  border-radius: 10px;
+}
+
+.help-center-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #783bdb;
+}
+
+.help-center-scrollbar input[type="search"]::-webkit-search-cancel-button {
+  cursor: pointer;
+}

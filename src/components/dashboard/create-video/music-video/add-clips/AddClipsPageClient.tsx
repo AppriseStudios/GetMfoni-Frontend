@@ -514,9 +514,7 @@ export default function AddClipsPage() {
 
     if (!saveDraft(4)) return;
 
-    router.push(
-      `${MUSIC_VIDEO_ROUTE}/edit-review`
-    );
+    router.push("/editor");
   };
 
   return (

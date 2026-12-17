@@ -2,7 +2,7 @@
 "use client";
 
 import { useState } from "react";
-import DashboardHomeSidebar from "@/components/dashboard/home/DashboardHomeSidebar";
+import DashboardSidebar from "@/components/dashboard/layout/DashboardSidebar";
 import DashboardHomeHeader from "@/components/dashboard/home/DashboardHomeHeader";
 import DashboardHomeContent from "@/components/dashboard/home/DashboardHomeContent";
 import DashboardHomeDialogs from "@/components/dashboard/home/DashboardHomeDialogs";
@@ -90,7 +90,7 @@ export default function DashboardPage() {
   return (
     <div className="min-h-dvh w-full bg-[#12121f] text-white">
 
-      <DashboardHomeSidebar
+      <DashboardSidebar
         isOpen={sidebarOpen}
         credits={credits}
         onClose={() => setSidebarOpen(false)}

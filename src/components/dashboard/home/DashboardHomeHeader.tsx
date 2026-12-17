@@ -60,36 +60,6 @@ export default function DashboardHomeHeader({
             </svg>
           </button>
 
-          {/* Search Bar */}
-          <div
-            className="
-              hidden h-[42px] w-full max-w-[600px]
-              items-center gap-3
-              rounded-[12px] border border-[#2a2a45]
-              bg-[#1e1e32] px-4
-              focus-within:border-[#783bdb]
-              md:flex
-            "
-          >
-            <DashboardIcon name="search.svg" size={18} />
-
-            <input
-              type="search"
-              aria-label="Search dashboard"
-              placeholder="Search videos, music, clips and more..."
-              value={searchQuery}
-              onChange={(event) =>
-                onSearchChange(event.target.value)
-              }
-              className="
-                h-full min-w-0 flex-1
-                bg-transparent text-[14px]
-                text-white outline-none
-                placeholder:text-[#a7a5b2]
-              "
-            />
-          </div>
-
           {/* Header right section */}
           <div className="ml-auto flex shrink-0 items-center gap-3">
 

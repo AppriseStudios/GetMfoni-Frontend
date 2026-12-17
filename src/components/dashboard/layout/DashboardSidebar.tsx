@@ -1,71 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import {
-  LayoutDashboard,
-  Video,
-  Music2,
-  Film,
-  Upload,
-  FolderOpen,
-  Plus,
-  Zap,
-  Crown,
-  X,
-} from "lucide-react";
+import { X } from "lucide-react";
 import { usePathname } from "next/navigation";
-
-const navigationGroups = [
-  [
-    {
-      title: "Dashboard",
-      href: "/dashboard",
-      icon: LayoutDashboard,
-    },
-    {
-      title: "My Videos",
-      href: "/dashboard/projects",
-      icon: Video,
-    },
-    {
-      title: "Music",
-      href: "/dashboard/music",
-      icon: Music2,
-    },
-    {
-      title: "Clips",
-      href: "/dashboard/clips",
-      icon: Film,
-    },
-    {
-      title: "Uploads",
-      href: "/dashboard/uploads",
-      icon: Upload,
-    },
-  ],
-  [
-    {
-      title: "Projects",
-      href: "/dashboard/projects",
-      icon: FolderOpen,
-    },
-  ],
-];
-
-const gradientButton = `
-  flex items-center justify-center gap-2
-  rounded-full
-  bg-[linear-gradient(90deg,#a855f7,#ec4899)]
-  px-4 py-2.5 text-sm font-semibold
-  text-white transition-all hover:brightness-110
-`;
+import DashboardIcon from "@/components/dashboard/home/DashboardIcon";
+import HelpCenterButton from "@/components/help-center/HelpCenterButton";
+import {
+  navigationGroups,
+  gradientButton,
+} from "@/components/dashboard/home/dashboard-home.data";
 
 export default function DashboardSidebar({
   isOpen,
   onClose,
+  credits = 12,
 }: {
   isOpen: boolean;
   onClose: () => void;
+  credits?: number;
 }) {
   const pathname = usePathname();
   return (
@@ -108,7 +60,7 @@ export default function DashboardSidebar({
           <Link
             href="/dashboard"
             onClick={() => onClose()}
-            className="flex items-center gap-2"
+            className="flex items-center gap-3 px-2"
           >
             <span className="flex items-end gap-[2px]">
               {[12, 18, 24, 18, 12].map(
@@ -129,11 +81,11 @@ export default function DashboardSidebar({
             </span>
 
             <span className="flex flex-col">
-              <span className="text-xl font-bold">
+              <span className="text-[20px] font-bold leading-[25px]">
                 GetMfoni
               </span>
 
-              <span className="whitespace-nowrap text-[11px] text-[#a7a5b2]">
+              <span className="whitespace-nowrap text-[12px] leading-[15px] text-[#a7a5b2]">
                 by Apprise Studios
               </span>
             </span>
@@ -151,22 +103,23 @@ export default function DashboardSidebar({
 
         {/* Navigation */}
 
-        <nav className="flex flex-1 flex-col gap-1">
+        <nav
+          aria-label="Dashboard navigation"
+          className="flex flex-1 flex-col gap-1"
+        >
           {navigationGroups.map(
             (group, groupIndex) => (
               <div
                 key={groupIndex}
                 className="flex flex-col gap-1"
               >
-                {groupIndex > 0 && (
+                {groupIndex === 1 && (
                   <div className="py-3">
                     <div className="h-px bg-[#30303d]" />
                   </div>
                 )}
 
                 {group.map((item) => {
-                  const Icon = item.icon;
-
                   const active =
                     item.href === "/dashboard"
                       ? pathname === item.href
@@ -186,10 +139,10 @@ export default function DashboardSidebar({
                         onClose()
                       }
                       className={`
-                        flex items-center gap-3
-                        rounded-[14px] px-4 py-2.5
-                        text-sm font-medium
-                        transition-colors
+                        flex min-h-10 items-center gap-3
+                        rounded-[14px] px-4 py-[10px]
+                        text-[14px] font-medium leading-5
+                        transition-colors duration-200
                         ${
                           active
                             ? "bg-[#783bdb] text-white"
@@ -197,9 +150,9 @@ export default function DashboardSidebar({
                         }
                       `}
                     >
-                      <Icon size={18} />
+                      <DashboardIcon name={item.icon} />
 
-                      {item.title}
+                      <span className="whitespace-nowrap">{item.title}</span>
                     </Link>
                   );
                 })}
@@ -213,9 +166,9 @@ export default function DashboardSidebar({
               onClick={() =>
                 onClose()
               }
-              className={`${gradientButton} w-full`}
+              className={`${gradientButton} w-full justify-start px-4 py-[10px]`}
             >
-              <Plus size={16} />
+              <DashboardIcon name="plus.svg" size={16} />
 
               Create Video
             </Link>
@@ -240,7 +193,7 @@ export default function DashboardSidebar({
                   bg-[linear-gradient(135deg,#ec4899,#a855f7)]
                 "
               >
-                <Zap size={14} />
+                <DashboardIcon name="lightning.svg" size={14} />
               </span>
 
               <span className="text-sm font-semibold">
@@ -249,22 +202,45 @@ export default function DashboardSidebar({
             </div>
 
             <p className="mb-2 mt-2 text-xs text-[#a7a5b2]">
-              12 Credits Left
+              {credits} Credits Left
             </p>
 
-            <div className="h-[6px] overflow-hidden rounded-full bg-[#30303d]">
-              <div className="h-full w-[40%] rounded-full bg-[linear-gradient(90deg,#a855f7,#ec4899)]" />
+            <div
+              role="progressbar"
+              aria-label="Remaining credits"
+              aria-valuemin={0}
+              aria-valuemax={30}
+              aria-valuenow={Math.min(Math.max(credits, 0), 30)}
+              className="h-[6px] overflow-hidden rounded-full bg-[#30303d]"
+            >
+              <div
+                className="h-full rounded-full bg-[linear-gradient(90deg,#a855f7,#ec4899)]"
+                style={{
+                  width: `${(Math.min(Math.max(credits, 0), 30) / 30) * 100}%`,
+                }}
+              />
             </div>
           </div>
 
           <Link
             href="/#pricing"
-            className={gradientButton}
+            className={`${gradientButton} w-full px-4 py-[10px]`}
           >
-            <Crown size={16} />
+            <DashboardIcon name="crown.svg" size={16} />
 
             Upgrade Plan
           </Link>
+
+          <HelpCenterButton
+            onOpen={onClose}
+            className="
+              flex min-h-10 w-full items-center justify-center gap-2
+              rounded-full border border-[#2a2a45]
+              bg-[#1e1e32] px-4 py-[10px]
+              text-sm font-semibold leading-5 text-white
+              transition-colors hover:bg-[#24243b]
+            "
+          />
         </div>
       </aside>
     </>
