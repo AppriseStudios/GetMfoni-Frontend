@@ -141,6 +141,27 @@ function PreviewPicker({ track, style }: { track: Track; style: Style }) {
             </dd>
           </dl>
           {error && <ErrorBox error={error} />}
+
+          {price.data?.test_mode && variantId !== null && (
+            <div className="flex flex-col gap-2 rounded-[12px] border border-[#eab308]/30 bg-[#eab308]/10 p-4">
+              <button
+                type="button"
+                disabled={!output?.video_url}
+                onClick={() =>
+                  router.push(
+                    `/editor?trackId=${encodeURIComponent(track.id)}&styleId=${style.id}&variantId=${variantId}`,
+                  )
+                }
+                className="inline-flex cursor-pointer items-center justify-center rounded-full border border-[#eab308]/50 px-5 py-2.5 text-sm font-semibold text-[#fde68a] transition-colors hover:border-[#eab308] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Skip payment and edit
+              </button>
+              <p className="text-xs leading-5 text-[#fde68a]">
+                Test mode only. Opens this preview in the editor. No order is placed and no HD
+                video is made.
+              </p>
+            </div>
+          )}
         </aside>
       </div>
 
