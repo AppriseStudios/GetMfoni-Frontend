@@ -3,13 +3,16 @@ import Link from "next/link";
 import { ArrowLeft, ChevronRight } from "lucide-react";
 
 import VideoStepper from "./VideoStepper";
-import { ICON_PATH } from "./music-video.data";
+import { ICON_PATH, embedSteps } from "./music-video.data";
 
 interface MusicVideoHeaderProps {
+  /** The kind of video, such as "Lyric Video". */
+  name: string;
   currentStep?: number;
 }
 
 export default function MusicVideoHeader({
+  name,
   currentStep = 1,
 }: MusicVideoHeaderProps) {
   return (
@@ -48,11 +51,11 @@ export default function MusicVideoHeader({
           />
 
           <span className="font-medium text-white">
-            Music Video
+            {name}
           </span>
         </nav>
 
-        <VideoStepper currentStep={currentStep} />
+        <VideoStepper currentStep={currentStep} steps={embedSteps} />
       </div>
 
       {/* Page Heading */}
@@ -81,11 +84,11 @@ export default function MusicVideoHeader({
               sm:text-[24px]
             "
           >
-            Create Music Video
+            Create: {name}
           </h1>
 
           <p className="text-sm leading-5 text-[#a7a5b2]">
-            Turn your track into a professional music video
+            Add your track, then create your video
             in a few steps.
           </p>
         </div>

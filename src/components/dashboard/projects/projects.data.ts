@@ -80,7 +80,7 @@ export function toProjects(tracks: Track[], orders: Order[]): Project[] {
         trackId: track.id,
         title: track.name,
         artistName: track.artist_name,
-        subtitle: "Music Video",
+        subtitle: "Uploaded track",
         status: "draft" as const,
         progress: 0,
         image: track.artwork_url ? mediaUrl(track.artwork_url) : PLACEHOLDER_IMAGE,
@@ -92,7 +92,7 @@ export function toProjects(tracks: Track[], orders: Order[]): Project[] {
 }
 
 export function createVideoHref(trackId: string) {
-  return `/dashboard/create-video/music-video/choose-style?trackId=${encodeURIComponent(trackId)}`;
+  return `/dashboard/create-video?audioId=${encodeURIComponent(trackId)}`;
 }
 
 export const primaryButton = `

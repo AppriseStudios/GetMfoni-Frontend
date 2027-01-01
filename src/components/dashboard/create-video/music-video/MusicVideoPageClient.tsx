@@ -24,6 +24,7 @@ import {
   readAudioDuration,
   titleFromFile,
 } from "@/lib/audio";
+import { closeRotor, openRotor, toVideoType, videoTypes } from "@/lib/rotor";
 import { useSession } from "@/lib/session";
 import type { Track } from "@/types";
 import type { AudioTrack } from "./music-video.types";
@@ -43,7 +44,9 @@ function fromLibrary(track: Track): AudioTrack {
   };
 }
 
-export default function MusicVideoPage({ audioId }: { audioId?: string }) {
+/** Collects the song and cover art, then hands over to Rotor's creator. */
+export default function MusicVideoPage({ type, audioId }: { type?: string; audioId?: string }) {
+  const videoType = toVideoType(type);
   const router = useRouter();
   const session = useSession();
   const styles = useApi("styles", api.styles);
@@ -67,13 +70,15 @@ export default function MusicVideoPage({ audioId }: { audioId?: string }) {
   const [progress, setProgress] = useState<number | null>(null);
   const [error, setError] = useState("");
   const [showLibrary, setShowLibrary] = useState(false);
+  const [opening, setOpening] = useState(false);
 
   const uploading = progress !== null;
-  const busy = checking || uploading;
+  const busy = checking || uploading || opening;
 
   useEffect(
     () => () => {
       if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
+      closeRotor();
     },
     [],
   );
@@ -124,9 +129,9 @@ export default function MusicVideoPage({ audioId }: { audioId?: string }) {
     setError("");
   };
 
-  /** Returns the id of a track saved on the server, uploading the file first if needed. */
-  const saveTrack = async (): Promise<string | null> => {
-    if (libraryTrack) return libraryTrack.id;
+  /** Returns a track saved on the server, uploading the file first if needed. */
+  const saveTrack = async (): Promise<Track | null> => {
+    if (libraryTrack) return libraryTrack;
     if (!selected) {
       setError("Please select an audio track before continuing.");
       return null;
@@ -152,7 +157,11 @@ export default function MusicVideoPage({ audioId }: { audioId?: string }) {
         },
         setProgress,
       );
-      return track.id;
+      // From here on it is a library track, so continuing again does not upload it twice.
+      clearFile();
+      setPicked(track);
+      setProgress(null);
+      return track;
     } catch (err) {
       setError(errorMessage(err));
       setProgress(null);
@@ -165,11 +174,20 @@ export default function MusicVideoPage({ audioId }: { audioId?: string }) {
   };
 
   const handleContinue = async () => {
-    const trackId = await saveTrack();
-    if (trackId) {
-      router.push(
-        `/dashboard/create-video/music-video/choose-style?trackId=${encodeURIComponent(trackId)}`,
-      );
+    const track = await saveTrack();
+    if (!track) return;
+    setError("");
+    setOpening(true);
+    try {
+      await openRotor({
+        tracks: [track],
+        create: { trackId: track.id, type: videoType },
+        onError: setError,
+      });
+    } catch (err) {
+      setError(errorMessage(err));
+    } finally {
+      setOpening(false);
     }
   };
 
@@ -203,7 +221,7 @@ export default function MusicVideoPage({ audioId }: { audioId?: string }) {
         }}
       />
 
-      <MusicVideoHeader currentStep={1} />
+      <MusicVideoHeader name={videoTypes[videoType].name} currentStep={1} />
 
       <div className="flex w-full min-w-0 flex-1 flex-col gap-5 xl:flex-row xl:items-stretch">
         <MusicVideoPreview videoUrl={styles.data?.[0]?.preview ?? undefined} />
@@ -211,7 +229,7 @@ export default function MusicVideoPage({ audioId }: { audioId?: string }) {
         <section className="flex min-w-0 flex-1 flex-col gap-4">
           <div className="flex flex-col items-start gap-1">
             <span className="rounded-full bg-[linear-gradient(90deg,#7c3aed,#a855f7)] px-3 py-1 text-xs font-semibold leading-4 text-white">
-              STEP 1 OF 4
+              STEP 1 OF 2
             </span>
             <h2 className="pt-2 text-[24px] font-bold leading-8 text-white">Add Audio</h2>
             <p className="text-sm leading-5 text-[#a7a5b2]">

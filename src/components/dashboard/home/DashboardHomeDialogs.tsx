@@ -67,17 +67,17 @@ export default function DashboardHomeDialogs({
                 {
                   title: "Choose your video format",
                   description:
-                    "Start with a music video. More formats are on the way.",
+                    "Pick a music video, lyric video, album art video, Spotify Canvas or Apple Music motion art.",
                 },
                 {
                   title: "Upload your music",
                   description:
-                    "Add your song and cover art, then pick a style from trailers made with your song.",
+                    "Add your song and cover art, or choose a track you already uploaded.",
                 },
                 {
                   title: "Create and export",
                   description:
-                    "Watch the full preview for free, then pay for the format you want in HD.",
+                    "Create your video, pay in the secure checkout, then download it.",
                 },
               ].map((step, index) => (
                 <div key={step.title} className="flex gap-4">

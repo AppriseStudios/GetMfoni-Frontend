@@ -1,6 +1,7 @@
 
 import Link from "next/link";
 
+import OpenVideosButton from "./OpenVideosButton";
 import { primaryButton } from "./projects.data";
 
 export default function ProjectsHeader() {
@@ -30,12 +31,14 @@ export default function ProjectsHeader() {
             leading-5 text-[#a7a5b2]
           "
         >
-          Drafts, orders and finished videos in one place.
+          Your tracks are below. Open your videos to continue or download them.
         </p>
       </div>
 
       {/* Create New Project */}
 
+      <div className="flex flex-wrap items-start gap-3">
+      <OpenVideosButton />
       <Link
         href="/dashboard/create-video/music-video"
         className={primaryButton}
@@ -49,6 +52,7 @@ export default function ProjectsHeader() {
 
         Create New
       </Link>
+      </div>
     </header>
   );
 }

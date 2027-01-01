@@ -4,6 +4,7 @@ import type {
   Order,
   OrderCreated,
   Price,
+  RotorSession,
   Style,
   Track,
   VideoSet,
@@ -152,6 +153,8 @@ export const api = {
     request<AuthResult>("POST", "/auth/register", { email, password, name }),
   login: (email: string, password: string) =>
     request<AuthResult>("POST", "/auth/login", { email, password }),
+
+  rotorSession: () => request<RotorSession>("POST", "/rotor/session"),
 
   tracks: () => request<Track[]>("GET", "/tracks"),
   track: (trackId: string) => request<Track>("GET", `/tracks/${id(trackId)}`),

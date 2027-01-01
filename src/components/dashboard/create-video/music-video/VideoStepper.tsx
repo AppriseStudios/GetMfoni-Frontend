@@ -4,10 +4,12 @@ import { videoSteps } from "./music-video.data";
 
 interface VideoStepperProps {
   currentStep: number;
+  steps?: typeof videoSteps;
 }
 
 export default function VideoStepper({
   currentStep,
+  steps = videoSteps,
 }: VideoStepperProps) {
   return (
     <nav
@@ -17,7 +19,7 @@ export default function VideoStepper({
         justify-between lg:w-auto
       "
     >
-      {videoSteps.map((step, index) => {
+      {steps.map((step, index) => {
         const isActive = step.id === currentStep;
         const isCompleted = step.id < currentStep;
 

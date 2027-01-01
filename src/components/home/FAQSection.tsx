@@ -26,9 +26,9 @@ const faqs: FAQItem[] = [
   },
   {
     id: 3,
-    question: "How do credits work?",
+    question: "How do I pay?",
     answer:
-      "Credits are used to create and render your videos. You can purchase additional credit packs when you need more.",
+      "You can buy one video at a time or subscribe to a yearly plan. You pay in the secure checkout while creating your video.",
   },
   {
     id: 4,

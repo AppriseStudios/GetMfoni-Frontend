@@ -12,6 +12,12 @@ export interface AuthResult {
   user: User;
 }
 
+/** Opens Rotor's embed as the signed-in artist. */
+export interface RotorSession {
+  client_id: string;
+  access_token: string;
+}
+
 export interface Track {
   id: string;
   name: string;

@@ -25,7 +25,7 @@ export default function MusicVideoTips() {
         />
 
         <h3 className="text-base font-bold leading-6 text-white">
-          Music Video Tips
+          Video Tips
         </h3>
       </div>
 

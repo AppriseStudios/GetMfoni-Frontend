@@ -64,7 +64,7 @@ export default function MusicVideoFooter({
         onClick={onContinue}
         className={`${gradientButton} px-6 py-[10px]`}
       >
-        Continue to Choose Style
+        Continue to Create
 
         <img
           src={`${ICON_PATH}/continue.svg`}

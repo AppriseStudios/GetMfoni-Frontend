@@ -14,6 +14,12 @@ export const videoSteps: VideoStep[] = [
   { id: 4, label: "Pay & Download" },
 ];
 
+/** With Rotor's embed, everything after the upload happens in its creator. */
+export const embedSteps: VideoStep[] = [
+  { id: 1, label: "Add Audio" },
+  { id: 2, label: "Create & Download" },
+];
+
 export const previewFeatures = [
   "Use your own music",
   "Choose a visual style",
